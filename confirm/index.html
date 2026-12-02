@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Rune</title>
+  <style>
+    :root, .theme-light {
+      --text: rgb(39, 47, 53);
+      --text-2: rgba(39, 47, 53, 0.62);
+      --text-3: rgba(39, 47, 53, 0.45);
+      --border: rgba(39, 47, 53, 0.12);
+      --sep: rgba(39, 47, 53, 0.13);
+      --hover: rgba(39, 47, 53, 0.05);
+      --bg: #f3f3f4;
+      --popover: #ffffff;
+      --accent: #2f7ae5;
+      --ok: #2e9d5b;
+      --ok-soft: rgba(46, 157, 91, 0.14);
+      --warn: #b57914;
+      --warn-soft: rgba(226, 168, 75, 0.18);
+      --danger: #d94848;
+      --danger-soft: rgba(217, 72, 72, 0.12);
+      --shadow: 0 0 0 1px rgba(15, 15, 15, 0.05), 0 3px 6px rgba(15, 15, 15, 0.08), 0 9px 24px rgba(15, 15, 15, 0.14);
+      color-scheme: light;
+    }
+    .theme-dark {
+      --text: rgb(231, 235, 238);
+      --text-2: rgba(231, 235, 238, 0.6);
+      --text-3: rgba(231, 235, 238, 0.4);
+      --border: rgba(231, 235, 238, 0.1);
+      --sep: rgba(231, 235, 238, 0.12);
+      --hover: rgba(231, 235, 238, 0.06);
+      --bg: #171718;
+      --popover: #222224;
+      --accent: #4b93f0;
+      --ok: #4cc27f;
+      --ok-soft: rgba(76, 194, 127, 0.16);
+      --warn: #e2a84b;
+      --warn-soft: rgba(226, 168, 75, 0.14);
+      --danger: #ff6b6b;
+      --danger-soft: rgba(255, 107, 107, 0.14);
+      --shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 3px 6px rgba(0, 0, 0, 0.3), 0 9px 24px rgba(0, 0, 0, 0.45);
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not(.theme-light) {
+        --text: rgb(231, 235, 238);
+        --text-2: rgba(231, 235, 238, 0.6);
+        --text-3: rgba(231, 235, 238, 0.4);
+        --border: rgba(231, 235, 238, 0.1);
+        --sep: rgba(231, 235, 238, 0.12);
+        --hover: rgba(231, 235, 238, 0.06);
+        --bg: #171718;
+        --popover: #222224;
+        --accent: #4b93f0;
+        --ok: #4cc27f;
+        --ok-soft: rgba(76, 194, 127, 0.16);
+        --warn: #e2a84b;
+        --warn-soft: rgba(226, 168, 75, 0.14);
+        --danger: #ff6b6b;
+        --danger-soft: rgba(255, 107, 107, 0.14);
+        --shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 3px 6px rgba(0, 0, 0, 0.3), 0 9px 24px rgba(0, 0, 0, 0.45);
+        color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 32px 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
+      width: min(400px, 100%);
+      padding: 26px 28px 24px;
+      border-radius: 14px;
+      background: var(--popover);
+      box-shadow: var(--shadow);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .brand svg {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 18px 0 12px;
+    }
+    .mark svg { width: 20px; height: 20px; display: block; }
+    .mark.ok { background: var(--ok-soft); color: var(--ok); }
+    .mark.expired { background: var(--warn-soft); color: var(--warn); }
+    .mark.error { background: var(--danger-soft); color: var(--danger); }
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .body {
+      margin: 8px 0 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-2);
+    }
+    .note {
+      margin: 16px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--sep);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-3);
+    }
+  </style>
+</head>
+<body>
+  <main class="card" id="card">
+    <div class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-hidden="true">
+        <defs>
+          <linearGradient id="logo-bg" x1="0.15" y1="0" x2="0.85" y2="1">
+            <stop offset="0" stop-color="#3A3B3E"/>
+            <stop offset="0.55" stop-color="#1D1E21"/>
+            <stop offset="1" stop-color="#08080A"/>
+          </linearGradient>
+          <radialGradient id="logo-sheen" cx="0.3" cy="0.12" r="0.75">
+            <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.18"/>
+            <stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="logo-cut" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFFFFF"/>
+            <stop offset="1" stop-color="#D5D9DD"/>
+          </linearGradient>
+          <clipPath id="logo-tile"><rect x="100" y="100" width="824" height="824" rx="186"/></clipPath>
+          <clipPath id="logo-stem"><rect x="370" y="0" width="654" height="1024"/></clipPath>
+        </defs>
+        <g clip-path="url(#logo-tile)">
+          <rect x="100" y="100" width="824" height="824" fill="url(#logo-bg)"/>
+          <rect x="100" y="100" width="824" height="824" fill="url(#logo-sheen)"/>
+        </g>
+        <rect x="101.5" y="101.5" width="821" height="821" rx="185" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="3"/>
+        <g clip-path="url(#logo-stem)">
+          <path d="M404 752 V288 L630 414 L404 540 L630 752" fill="none" stroke="#000000" stroke-opacity="0.35" stroke-width="68" stroke-linejoin="miter" stroke-miterlimit="6" stroke-linecap="square" transform="translate(0 10)"/>
+          <path d="M404 752 V288 L630 414 L404 540 L630 752" fill="none" stroke="url(#logo-cut)" stroke-width="68" stroke-linejoin="miter" stroke-miterlimit="6" stroke-linecap="square"/>
+        </g>
+      </svg>
+      <span>Rune</span>
+    </div>
+    <div class="mark ok" id="mark" aria-hidden="true"></div>
+    <h1 id="title">Email confirmed</h1>
+    <p class="body" id="body">Go back to Rune and sign in.</p>
+    <p class="note" id="note">You can close this page.</p>
+  </main>
+  <script>
+    (function () {
+      var ICONS = {
+        ok: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        expired: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.25" stroke="currentColor" stroke-width="1.8"/><path d="M10 6.5v4l2.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        error: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.25" stroke="currentColor" stroke-width="1.8"/><path d="M10 6.6v4.3M10 13.6h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+      };
+
+      var COPY = {
+        confirmed: {
+          title: "Email confirmed",
+          body: "Go back to Rune and sign in.",
+          note: "You can close this page.",
+          mark: "ok"
+        },
+        expired: {
+          title: "This link expired or was already used",
+          body: "If you can already sign in to Rune, you're all set. If Rune still says the email isn't confirmed, go back to the app and try signing in. Rune doesn't have a way to request a new confirmation email yet.",
+          note: "You can close this page.",
+          mark: "expired"
+        },
+        error: {
+          title: "This link didn't work",
+          body: "Something went wrong with this confirmation link. Go back to Rune and try signing in. If you can sign in, you're all set.",
+          note: "You can close this page.",
+          mark: "error"
+        },
+        recovery: {
+          title: "This was a password-reset link",
+          body: "This page can't set a new password. Go back to Rune and sign in, or use Forgot password on the sign-in screen if you still need a reset email.",
+          note: "You can close this page.",
+          mark: "expired"
+        },
+        idle: {
+          title: "Rune email confirmation",
+          body: "If you followed a link from your email, go back to Rune and sign in. If you can already sign in, you're all set.",
+          note: "You can close this page.",
+          mark: "ok"
+        }
+      };
+
+      function collect(raw, into) {
+        if (!raw) return;
+        var q = raw.charAt(0) === "#" || raw.charAt(0) === "?" ? raw.slice(1) : raw;
+        q.split("&").forEach(function (part) {
+          if (!part) return;
+          var i = part.indexOf("=");
+          var key = decodeURIComponent((i >= 0 ? part.slice(0, i) : part).replace(/\+/g, " "));
+          var val = i >= 0 ? decodeURIComponent(part.slice(i + 1).replace(/\+/g, " ")) : "";
+          if (key) into[key] = val;
+        });
+      }
+
+      function params() {
+        var out = {};
+        collect(location.search, out);
+        collect(location.hash, out);
+        return out;
+      }
+
+      function classify(p) {
+        var code = (p.error_code || "").toLowerCase();
+        var err = (p.error || "").toLowerCase();
+        var desc = (p.error_description || "").toLowerCase();
+        var type = (p.type || "").toLowerCase();
+        var status = (p.status || "").toLowerCase();
+        if (status === "confirmed" || status === "expired" || status === "error" || status === "recovery" || status === "idle") {
+          return status;
+        }
+        if (code === "otp_expired" || desc.indexOf("expired") >= 0 || desc.indexOf("already been used") >= 0 || desc.indexOf("already used") >= 0) {
+          return "expired";
+        }
+        if (err || code || p.error_description) {
+          return "error";
+        }
+        if (type === "recovery") {
+          return "recovery";
+        }
+        if (type === "signup" || p.access_token || p.refresh_token) {
+          return "confirmed";
+        }
+        return "idle";
+      }
+
+      function cleanUrl(status) {
+        var path = location.pathname + location.search;
+        try {
+          var u = new URL(location.href);
+          u.hash = "";
+          ["error", "error_code", "error_description", "access_token", "refresh_token", "expires_in", "expires_at", "token_type", "provider_token", "provider_refresh_token", "type", "theme"].forEach(function (k) {
+            u.searchParams.delete(k);
+          });
+          if (status && status !== "idle") u.searchParams.set("status", status);
+          else u.searchParams.delete("status");
+          path = u.pathname + (u.search || "");
+        } catch (e) {
+          path = location.pathname + (status && status !== "idle" ? "?status=" + encodeURIComponent(status) : "");
+        }
+        return path;
+      }
+
+      var p = params();
+      if (p.theme === "dark") document.documentElement.className = "theme-dark";
+      if (p.theme === "light") document.documentElement.className = "theme-light";
+
+      var status = classify(p);
+      try {
+        history.replaceState(null, "", cleanUrl(status));
+      } catch (e) {}
+
+      var copy = COPY[status] || COPY.idle;
+      var title = document.getElementById("title");
+      var body = document.getElementById("body");
+      var note = document.getElementById("note");
+      var mark = document.getElementById("mark");
+      title.textContent = copy.title;
+      body.textContent = copy.body;
+      note.textContent = copy.note;
+      mark.className = "mark " + copy.mark;
+      mark.innerHTML = ICONS[copy.mark] || ICONS.ok;
+      document.title = copy.title + " · Rune";
+    })();
+  </script>
+</body>
+</html>
